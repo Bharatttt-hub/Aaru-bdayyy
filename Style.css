@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", sans-serif;
+  background: linear-gradient(#fdf2f8, #e0f2fe);
+  color: #333;
+  text-align: center;
+}
+
+.opening {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.opening h1 {
+  font-size: 2.5rem;
+}
+
+.opening button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff7aa2;
+  color: white;
+  font-size: 1rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.subtitle {
+  opacity: 0.8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.letter {
+  margin: 20px;
+  padding: 15px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 12px;
+}

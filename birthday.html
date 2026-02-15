@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Aaru 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0f1224, #1b1f3a);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    h1 {
+      margin: 6px 0 2px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      opacity: 0.9;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .btn {
+      margin: 10px 6px 8px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff8fb1, #ffb703);
+      color: #111;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 18px rgba(255, 143, 177, 0.35);
+    }
+    .hidden { display: none; }
+
+    /* Spotify embed spacing */
+    .music { margin: 10px 0 6px; }
+
+    /* Letter */
+    .letter {
+      margin-top: 10px;
+      padding: 12px 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      text-align: left;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      transition: 0.25s ease;
+      cursor: pointer;
+      opacity: 0;
+    }
+    .gallery img:hover { transform: scale(1.04); }
+
+    /* Fade-in animation */
+    .fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .lightbox img {
+      max-width: 92%;
+      max-height: 85%;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>For Aaru 🌸</h1>
+    <p class="subtitle">Happy Birthday — 31st March ✨</p>
+
+    <div class="music">
+      <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/5fVZC9GiM4e8vwYd5gff1p?utm_source=generator"
+        width="100%" height="80" frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+      </iframe>
+    </div>
+
+    <button class="btn" onclick="showMemories()">Open Our Memories 🌸</button>
+    <button class="btn" onclick="toggleLetter()">Open My Letter 💌</button>
+
+    <div class="letter hidden" id="letter">
+      <p>Hey my Aaru,</p>
+      <p>
+        Happy Birthday, beautiful. Even with miles between us, you make my days feel warmer.
+        I love the way you laugh, the way you care, and how you make the small things feel special.
+      </p>
+      <p>
+        This little page is just a tiny piece of how much you mean to me.
+        I can’t wait to make a million more memories with you. 🌷
+      </p>
+      <p>— yours, always</p>
+    </div>
+
+    <div class="gallery hidden" id="gallery">
+      <img class="memory" src="a1.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a2.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a3.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a4.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a5.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a6.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a7.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a8.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a9.jpg" onclick="openLightbox(this.src)">
+      <img class="memory" src="a10.jpg" onclick="openLightbox(this.src)">
+    </div>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg">
+  </div>
+
+  <script>
+    function showMemories() {
+      const gallery = document.getElementById("gallery");
+      const photos = document.querySelectorAll(".memory");
+      gallery.classList.remove("hidden");
+      photos.forEach((photo, index) => {
+        photo.style.opacity = 0;
+        setTimeout(() => {
+          photo.classList.add("fade-in");
+        }, index * 180);
+      });
+    }
+
+    function toggleLetter() {
+      document.getElementById("letter").classList.toggle("hidden");
+    }
+
+    function openLightbox(src) {
+      const box = document.getElementById("lightbox");
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      box.classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
